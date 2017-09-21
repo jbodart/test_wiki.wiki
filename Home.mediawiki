@@ -1,0 +1,32 @@
+After the installation of CharlesX and CharlesX_Data is complete, the user can run a sample case that exists in the <tt>$HOME/tools/CharlesX_Data/Baseline/SampleCase/</tt> directory.
+
+It is recommended to copy recursively the contents of that directory into a new temporary location (e.g., <tt>$HOME/tmp</tt>).
+<syntaxhighlight lang="bash">
+mkdir $HOME/tmp/
+cp -rL $HOME/tools/CharlesX_Data/Baseline/SampleCase/ $HOME/tmp/
+</syntaxhighlight>
+
+Then move to that directory and execute the CharlesX solver, with the given input file:
+<syntaxhighlight lang="bash">
+cd $HOME/tmp/SampleCase/
+Solver_CharlesX -i CharlesX.input -l Logs/logFile
+</syntaxhighlight>
+Alternatively, the execution can be done in parallel through MPI:
+<syntaxhighlight lang="bash">
+mpiexec Solver_CharlesX -i CharlesX.input -l Logs/logFile
+</syntaxhighlight>
+
+The standard output of the program in combination with the log files written by each processor in the <tt>Logs/</tt> subdirectory inform about the execution of the program and possible errors (none should be reported with the provided original data).
+
+The <tt>CharlesX.input</tt> text file contains the input parameters for the execution of the solver, which can be edited and modified to fit the user requirements.
+
+The <tt>mesh.msh</tt> file contains the mesh for this sample case (a simple rectangular 3D box).
+
+The <tt>SOLUT/</tt> subdirectory will contain, after the execution of the <tt>Solver_CharlesX</tt> program, the VTK files with the solution fields on the input mesh. These files can be opened, for example, with [http://www.paraview.org/ ParaView], for visualization.
+
+The <tt>TEMP/</tt> directory will contain, in this case, the text files with the time evolution of the values of the flow variables at a given (probe) location. The probing location and output flow variables are also specified in the <tt>CharlesX.input</tt> input file.
+
+A set of files of the form <tt>y0.*.avg.*</tt> will contain the averaged wall quantities corresponding to the wall located at <math>Y=0</math>, for which a wall-model is being used. For each specified output time step, a unique header file and a table file per MPI process will be generated. For each output time step, the corresponding files can be merged together for convenience with the command (e.g., for time step 2000):
+<syntaxhighlight lang="bash">
+cat y0.002000.avg.* > y0.002000.avg
+</syntaxhighlight>
